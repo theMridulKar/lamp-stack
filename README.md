@@ -1,4 +1,4 @@
-
+![LAMP Stack Image](https://cdn.prod.website-files.com/622c950fafeaff443f77d857/635901fc4314c68586e2d056_lamp-stack-software-development.jpg)
 These instructions should help you set up a LAMP stack with corrected and enhanced steps for installing and configuring Apache, MySQL, PHP, and phpMyAdmin on Ubuntu 20.04 and upper version.
 ## Install Apache
 
