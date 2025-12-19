@@ -3,42 +3,64 @@ These instructions should help you set up a LAMP stack with corrected and enhanc
 ## Install Apache
 
 1.  Update the package list:
-```sudo apt update```
+```
+sudo apt update
+```
 
 2.  Install Apache:
-```sudo apt install apache2```
+```
+sudo apt install apache2
+```
 
 ## Configure Firewall
 1.  Allow OpenSSH for secure remote access:
-```sudo ufw allow OpenSSH```
+```
+sudo ufw allow OpenSSH
+```
 
 2.  Allow Apache Full, which includes both HTTP (80) and HTTPS (443) ports:
-```sudo ufw allow in "Apache Full"```
+```
+sudo ufw allow in "Apache Full"
+```
 
 3.  Enable the firewall:
-```sudo ufw enable```
+```
+sudo ufw enable
+```
 
 4.  Verify the firewall settings:
-```sudo ufw status```
+```
+sudo ufw status
+```
 
 ## Test Apache
 Check the status of the Apache service:
-```sudo systemctl status apache2```
+```
+sudo systemctl status apache2
+```
 
 ## Install MySQL
 
 1.  Update the package list:
-```sudo apt update```
+```
+sudo apt update
+```
 
 2.  Install MySQL Server:
-```sudo apt install mysql-server```
+```
+sudo apt install mysql-server
+```
 
 3.  Check the status of the MySQL service:
-```sudo systemctl status mysql```
+```
+sudo systemctl status mysql
+```
 
 ## Create MySQL User
 1.  Access the MySQL shell:
-```sudo mysql```
+```
+sudo mysql
+```
 
 2.  Create a new MySQL user and grant privileges (replace 'newuser' and 'password' with your desired username and password):
 	```
@@ -55,26 +77,38 @@ ALTER USER 'root'@'localhost' IDENTIFIED WITH 'mysql_native_password' BY 'newpas
 
 ## Add a PPA Repository
 1.  Run the following command:
-```sudo apt install software-properties-common```
+```
+sudo apt install software-properties-common
+```
 
 2.  Run the following command:
-```sudo add-apt-repository ppa:ondrej/php```
+```
+sudo add-apt-repository ppa:ondrej/php
+```
 
 3.  After adding the repository, update your package list:
-```sudo apt update```
+```
+sudo apt update
+```
 
 ## Install PHP Version 7.4
 
 1.  To install PHP 7.4 FPM, you’d run:
-```sudo apt install php7.4-fpm```
+```
+sudo apt install php7.4-fpm
+```
 
 OR if you don’t want to install PHP-FMP version then follow this command:
-```sudo apt install php7.4```
+```
+sudo apt install php7.4
+```
 
 ## Install PHP 7.4 Extensions
 1.  Run the following command:
 
-```sudo apt install phpX.Y-[extension name]```
+```
+sudo apt install phpX.Y-[extension name]
+```
 
 3.  Commonly, the most useful extensions you need include common, curl, mbstring, opcache, readline, xml, zip, mysql, gd,libapache2 . You can install all these extensions using the following command:
 
@@ -85,11 +119,17 @@ sudo apt install php7.4-cli libapache2-mod-php7.4 php7.4-common php7.4-curl php7
 ## Install PHP 8.0
 
 1.  Update all system packages to the latest, Run the following command:
-```sudo apt-get update```
-```sudo apt-get install php8.0```
+```
+sudo apt-get update
+```
+```
+sudo apt-get install php8.0
+```
 
 2.  To install PHP 8 extensions on Ubuntu 20.04, Run the following command:
-```sudo apt-get install php8.0-<extension>```
+```
+sudo apt-get install php8.0-<extension>
+```
 
 Example:
 
@@ -101,12 +141,20 @@ sudo apt install libapache2-mod-php8.0
 
 ## Install PHP
 1.  Update the package list and install necessary software properties:
-```sudo apt update```
-```sudo apt install -y software-properties-common```
+```
+sudo apt update
+```
+```
+sudo apt install -y software-properties-common
+```
 
 2.  Add the PHP repository:
-```sudo add-apt-repository ppa:ondrej/php```
-```sudo apt update```
+```
+sudo add-apt-repository ppa:ondrej/php
+```
+```
+sudo apt update
+```
 
 ## Install PHP 8.1 and required modules:
 ```
@@ -115,12 +163,20 @@ sudo apt-get install -y php8.1 php8.1-cli php8.1-common php8.1-mysql php8.1-zip 
 
 ## How to install PHP 8.2 on Ubuntu 22.04
 
-```apt-get update```
-```sudo apt-get install php8.2```
-```update-alternatives --set php /usr/bin/php8.2```
+```
+apt-get update
+```
+```
+sudo apt-get install php8.2
+```
+```
+update-alternatives --set php /usr/bin/php8.2
+```
 
 ## Verifying the PHP version
-``` php -v```
+``` 
+php -v
+```
 
 ## Install PHP 8.2 Extensions
 
@@ -133,20 +189,28 @@ sudo apt install php8.2 php8.2-cli php8.2-fpm php8.2-mysql php8.2-xml php8.2-mbs
 
 
 1.  To switch between PHP versions, you can use the update-alternatives command. For instance, to switch to PHP 7.4, run:
-```sudo update-alternatives --set php /usr/bin/php7.4```
+```
+sudo update-alternatives --set php /usr/bin/php7.4
+```
 
 To confirm the active PHP version, you can use the php -v command:
-		```php -v```
+		```
+		php -v
+		```
 
 2.  Configuring Web Servers If you’re running web applications, you’ll also need to configure your web server to use the desired PHP version. For Apache, you can enable PHP for a specific version with: Disable your current PHP version and then enable PHP 7.4 for the Apache server. Here are the corrected commands:
 
 For example, if your current PHP version is PHP 7.4:
 
-```sudo a2dismod php8.1```
+```
+sudo a2dismod php8.1
+```
 
 And then enable PHP 7.4 for the Apache server:
 
-```sudo a2enmod php7.4```
+```
+sudo a2enmod php7.4
+```
 
 ## Installing Latest phpMyAdmin
 
@@ -157,15 +221,25 @@ wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
 ```tar xvf phpMyAdmin-latest-all-languages.tar.gz```
 
 3.  Move the resulting folder to  `/usr/share/phpmyadmin`:
-```sudo mkdir /usr/share/phpmyadmin/```
-```sudo mv phpMyAdmin-*/* /usr/share/phpmyadmin```
+```
+sudo mkdir /usr/share/phpmyadmin/
+```
+```
+sudo mv phpMyAdmin-*/* /usr/share/phpmyadmin
+```
 
 4.  Create a directory for phpMyAdmin temp files:
-```sudo mkdir -p /var/lib/phpmyadmin/tmp```
-```sudo chown -R www-data:www-data /var/lib/phpmyadmin```
+```
+sudo mkdir -p /var/lib/phpmyadmin/tmp
+```
+```
+sudo chown -R www-data:www-data /var/lib/phpmyadmin
+```
 
 5.  Create a directory for phpMyAdmin configuration files:
-```sudo mkdir /etc/phpmyadmin/```
+```
+sudo mkdir /etc/phpmyadmin/
+```
 
 6.  Create a phpMyAdmin configuration file:
 	```
@@ -173,7 +247,9 @@ wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz
 	```
 
 7.  Edit the configuration file:
-```sudo nano /usr/share/phpmyadmin/config.inc.php```
+```
+sudo nano /usr/share/phpmyadmin/config.inc.php
+```
 
 Replace the  `blowfish_secret`  and add the  `TempDir`:
 ```
@@ -183,7 +259,9 @@ $cfg['TempDir'] = '/var/lib/phpmyadmin/tmp';
 
 
 8.  Create a phpMyAdmin Apache configuration file:
-```sudo nano /etc/apache2/conf-enabled/phpmyadmin.conf```
+```
+sudo nano /etc/apache2/conf-enabled/phpmyadmin.conf
+```
 
 Paste the following content:
 
@@ -249,23 +327,35 @@ Alias /phpmyadmin /usr/share/phpmyadmin
 </Directory>
 ```
 9.  Delete the downloaded .gz file:
-```sudo rm phpMyAdmin-latest-all-languages.tar.gz```
+```
+sudo rm phpMyAdmin-latest-all-languages.tar.gz
+```
 
 10.  Reload Apache to apply changes:
-```sudo service apache2 reload```
+```
+sudo service apache2 reload
+```
 
 11.  Restart Apache:
-```sudo systemctl restart apache2```
+```
+sudo systemctl restart apache2
+```
 
 ## Enable .htaccess
 1.  Enable the rewrite module:
-```sudo a2enmod rewrite```
+```
+sudo a2enmod rewrite
+```
 
 2.  Restart Apache:
-```sudo systemctl restart apache2```
+```
+sudo systemctl restart apache2
+```
 
 3.  Edit the default virtual host configuration file:
-```sudo nano /etc/apache2/sites-available/000-default.conf```
+```
+sudo nano /etc/apache2/sites-available/000-default.conf
+```
 
 Add the following lines within the  `<VirtualHost>`  section:
 
@@ -283,7 +373,11 @@ Alias /phpmyadmin /var/www/html/phpmyadmin
 </Directory>
 ```
 4.  Restart Apache again:
-```sudo systemctl restart apache2```
+```
+sudo systemctl restart apache2
+```
 
 5.  Move your project folder to the root directory:
-```sudo mv /var/www/html/projectfolder/* /var/www/html/```
+```
+sudo mv /var/www/html/projectfolder/* /var/www/html/
+```
